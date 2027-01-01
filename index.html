@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#072529">
+<title>Firefly exercise loop</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Exercises</h1><div id="tabs"><button id="histbtn" type="button">History</button><button id="toggle" type="button">Admin</button></div></header>
+<main>
+<div id="note" role="status" hidden></div>
+
+<section id="play">
+<svg id="scene" viewBox="0 0 400 236" role="img" aria-label="A ring of fireflies, one for each exercise">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3438"/><stop offset="1" stop-color="#1f6a63"/></linearGradient>
+<radialGradient id="lit"><stop offset="0" stop-color="#fbffc4"/><stop offset=".35" stop-color="#e8f66a" stop-opacity=".75"/><stop offset="1" stop-color="#e8f66a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="400" height="236" fill="url(#sky)"/>
+<path d="M374 10a14 14 0 1 1-15 21a13 13 0 0 0 15-21Z" fill="#f6f9e6"/>
+<path d="M0 196C60 168 120 190 190 182S330 160 400 186V236H0Z" fill="#15504f"/>
+<path d="M0 214C80 196 150 212 230 206S350 200 400 208V236H0Z" fill="#0b3438"/>
+<path d="M14 236q2-26-6-38q14 12 14 38M44 236q0-22 10-34q-2 16-2 34M346 236q-2-24 8-40q2 20 0 40M376 236q0-20-8-30q14 8 16 30" fill="#072529"/>
+<ellipse cx="200" cy="106" rx="160" ry="72" fill="none" stroke="#5d9a92" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g id="bugs"></g>
+<text id="count" x="200" y="112" font-size="38" font-weight="700" fill="#f6f9e6" text-anchor="middle"></text>
+<text id="countsub" x="200" y="134" font-size="16" font-weight="600" fill="#f6f9e6" text-anchor="middle"></text>
+</svg>
+<div class="card" id="card" hidden>
+<span class="tag" id="extag" hidden>Example, not a real exercise</span>
+<h2 id="name" aria-live="polite"></h2>
+<div id="pics" hidden></div>
+<p id="text" hidden></p>
+<a class="btn" id="video" target="_blank" rel="noopener noreferrer" hidden>Watch the video</a>
+<button id="done" type="button" disabled>Done</button>
+</div>
+<div class="card" id="empty">
+<h2 id="emptyh">Finding your place</h2>
+<p id="emptyp">One moment.</p>
+<button id="first" class="wide" type="button" hidden style="background:var(--coral);border-color:var(--coral);color:#240a03;margin-top:16px">Add the first exercise</button>
+</div>
+<div class="under" id="under" hidden><span>Next: <b id="next"></b></span><button id="undo" type="button" hidden>Undo last Done</button></div>
+<p id="jarline" hidden></p>
+</section>
+
+<section id="history" hidden>
+<h2>History</h2>
+<p class="help" id="histsum"></p>
+<div id="days"></div>
+</section>
+
+<section id="reward" hidden>
+<svg viewBox="0 0 300 300" role="img" aria-label="A glass jar glowing with fireflies">
+<circle cx="150" cy="168" r="140" fill="url(#lit)" opacity=".5"/>
+<path d="M92 74h116v18c22 12 32 30 32 56v98c0 22-14 36-36 36H96c-22 0-36-14-36-36v-98c0-26 10-44 32-56Z" fill="#bfe6df" fill-opacity=".2" stroke="#d9f2ec" stroke-width="4"/>
+<path d="M78 130c-6 30-5 72 0 104" stroke="#f6f9e6" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
+<rect x="82" y="46" width="136" height="32" rx="8" fill="#ff7657"/><rect x="82" y="64" width="136" height="14" rx="6" fill="#c94f33"/>
+<g id="jar"></g>
+</svg>
+<h2>You did every one!</h2>
+<p id="rewardtext"></p>
+<button id="again" class="lime" type="button" style="font-size:20px;min-height:58px;padding-inline:28px">Keep going round</button>
+</section>
+
+<section id="manage" hidden>
+<h2>Admin</h2>
+<p class="help">Exercises run from top to bottom, then start again at the top.</p>
+<form id="exform">
+<h3 id="formh">Add an exercise</h3>
+<label for="fname">Name<input id="fname" maxlength="120" autocomplete="off"></label>
+<label for="ftext"><span>Instructions <small>(optional)</small></span><textarea id="ftext" maxlength="4000"></textarea></label>
+<label for="furl"><span>Video link <small>(optional, YouTube or any other site)</small></span><input id="furl" inputmode="url" autocapitalize="off" autocomplete="off" maxlength="1000" placeholder="https://"></label>
+<label for="fpics"><span>Picture links <small>(optional, one on each line)</small></span><textarea id="fpics" inputmode="url" autocapitalize="off" autocomplete="off" maxlength="6000" style="min-height:70px" placeholder="https://"></textarea></label>
+<p class="err" id="ferr" role="alert" hidden></p>
+<div class="row"><button class="lime" id="fsave">Add exercise</button><button type="button" id="fcancel" hidden>Cancel</button></div>
+</form>
+<ol id="list"></ol>
+<div class="row" style="margin-bottom:24px"><button type="button" id="addex" hidden>Try it with three examples</button><button type="button" id="delex" hidden>Remove the examples</button></div>
+<form id="sendform">
+<h3>Send the exercises</h3>
+<p class="help" style="margin:0">Your mail app opens with a message that holds the whole list. Nothing goes until you press send there.</p>
+<label for="to"><span>Email address <small>(optional)</small></span><input id="to" type="email" autocomplete="email" maxlength="200"></label>
+<p class="err" id="senderr" hidden></p>
+<div class="row"><a class="btn lime" id="mail" href="#">Email the exercises</a><button type="button" id="savefile">Save as a file</button></div>
+</form>
+<form id="impform">
+<h3>Import exercises</h3>
+<p class="help" style="margin:0">Open the link in the email, or paste the email here. You see what is different before anything changes.</p>
+<label for="paste">Email text or link<textarea id="paste" style="min-height:70px"></textarea></label>
+<p class="err" id="imperr" role="alert" hidden></p>
+<div class="row"><button id="check">Check it</button><label class="btn" id="filebtn" for="file">Choose a file<input id="file" type="file" accept=".json,application/json"></label></div>
+</form>
+<form id="merge" hidden>
+<h3 id="mergeh" tabindex="-1"></h3>
+<p class="help" id="mergesum" style="margin:0"></p>
+<div id="diffs"></div>
+<div class="row"><button class="lime" id="apply">Import</button><button type="button" id="mergecancel">Cancel</button></div>
+</form>
+<form id="setform">
+<h3>Bonus for doing them all</h3>
+<p class="help" style="margin:0">Each time every exercise is done in one session, a new firefly goes in the jar.</p>
+<label for="sreward"><span>Bonus message <small>(your own reward, if you like)</small></span><textarea id="sreward" maxlength="300" style="min-height:70px"></textarea></label>
+<label for="sgap">A session ends after a break of<select id="sgap"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="180">3 hours</option><option value="360">6 hours</option><option value="720">12 hours</option></select></label>
+<div class="row"><button id="ssave">Save</button><span id="ssaved" role="status" style="align-self:center"></span></div>
+</form>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
